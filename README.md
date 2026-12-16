@@ -10,9 +10,9 @@
 
 ## Demo Video
 
-A demo video can be added to this repository as `demo.mp4`. The uploaded project ZIP does not currently contain this video. After adding the video, keep the filename `demo.mp4` or update this section with its actual filename.
+A demo video is included in this repository as `demo.mp4` (or can be accessed from the repository root).
 
-The demo video should show the main project features:
+The demo video demonstrates the main project features:
 
 - The 6 x 6 warehouse grid, five simulated robots, shelves, an obstacle, and the packing station.
 - Creating normal and urgent orders.
@@ -64,9 +64,9 @@ Add the MinGW-w64 `bin` folder to the Windows PATH. This allows Command Prompt t
 
 You do not need to install SQLite separately. The build scripts compile the SQLite source file included in the project.
 
-## 4. Project Folder Structure
+## 4. Project Files
 
-Keep the project files together in the `WareHouse_3D_Fixed` folder. The main files include:
+Keep all project files together in the repository root folder. The main files include:
 
 | File | Purpose |
 |---|---|
@@ -93,91 +93,10 @@ Keep the project files together in the `WareHouse_3D_Fixed` folder. The main fil
 
 ## 5. How to Build and Run the 3D GUI
 
-1. Download or extract the project ZIP file.
-2. Open the `WareHouse_3D_Fixed` folder.
-3. Make sure MinGW-w64 is installed and `gcc` and `g++` are available in Command Prompt.
-4. Double-click `build_gui.bat`.
+1. Make sure MinGW-w64 is installed and `gcc` and `g++` are available in Command Prompt.
+2. Double-click `build_gui.bat` inside the project folder.
 
-You can also open Command Prompt inside the `WareHouse_3D_Fixed` folder and run:
+You can also open Command Prompt inside the project folder and run:
 
 ```bat
 build_gui.bat
-```
-
-The script compiles SQLite if its object file is not already present, builds `warehouse_gui.exe`, and starts the application. If the build fails, read the error shown in the Command Prompt.
-
-## 6. How to Build and Run the Console Version
-
-1. Open the `WareHouse_3D_Fixed` folder.
-2. Double-click `build.bat`.
-
-Or run this command in Command Prompt inside the folder:
-
-```bat
-build.bat
-```
-
-The script builds `main.exe` and starts the console application.
-
-## 7. GUI Controls
-
-- Use the mouse wheel over the 3D view to zoom.
-- Use the left and right arrow keys to rotate the view. Click the 3D view first so it has focus.
-- Use the controls on the left side of the window to select a product, set its quantity and priority, create an order, choose a pathfinding algorithm, and run the robots.
-- Use the order list to select a pending order for cancellation.
-- Use the product fields to enter a product name and a row and column, then add the product.
-
-## 8. Data Structures and Algorithms
-
-The project uses the following data structures and algorithms:
-
-| Data structure or algorithm | How it is used |
-|---|---|
-| 2D Array / Grid | Represents the warehouse cells. |
-| Graph with Adjacency List | Represents walkable warehouse locations and their connections. |
-| Circular Queue | Stores normal orders in first-in, first-out order. |
-| Binary Max-Heap | Stores urgent orders according to priority. |
-| Binary Min-Heap | Helps Dijkstra's algorithm select the next lowest-distance position. |
-| Hash Table | Finds products using their product IDs. |
-| Stack | Stores a robot's position history. |
-| Linked List | Stores simulation activity messages. |
-| BFS | Finds a path with the fewest steps when each step is treated equally. |
-| Dijkstra's Algorithm | Finds a path with the lowest total movement cost when cells have different costs. |
-| Merge Sort | Sorts products in the console application. |
-| Binary Search | Searches for a product by ID in the sorted product list. |
-| Linear Search | Searches for a product by name. |
-
-## 9. Database and Saved Data
-
-The project uses SQLite for supported data storage. On Windows, the database is normally stored at:
-
-```text
-%APPDATA%\WarehouseSim\warehouse.db
-```
-
-`%APPDATA%` refers to the current Windows user's application-data folder. The application creates the `WarehouseSim` folder when needed.
-
-The application can still start if the database cannot be opened, but changes will not be saved for the next run. Database persistence therefore depends on SQLite opening successfully.
-
-## 10. Run the Test Programs
-
-To build and run the included test programs:
-
-1. Open the `WareHouse_3D_Fixed` folder.
-2. Double-click `run_tests.bat`.
-
-Or run:
-
-```bat
-run_tests.bat
-```
-
-The script builds and runs the included C++ test programs for the simulation components. It does not build or visually test the 3D GUI, and it does not test SQLite persistence. Build the GUI separately and check database saving and loading in the application.
-
-## 11. Important Notes
-
-- Run the build scripts from the project folder or double-click them there.
-- Keep the source files and batch files together; the build scripts use files from the same folder.
-- The GUI and console applications are separate ways to use the simulation.
-- The project simulates robots in software. It does not connect to real warehouse robots or hardware.
-- The demo video is not included in the supplied ZIP. Add `demo.mp4` to the repository if you want this README to link to a demo file.
